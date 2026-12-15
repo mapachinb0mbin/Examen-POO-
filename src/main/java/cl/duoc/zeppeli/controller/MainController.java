@@ -182,6 +182,9 @@ public class MainController {
                     getClass().getResource("/cl/duoc/zeppeli/formulario_servicio.fxml"));
             Parent root = loader.load();
 
+            FormularioServicioController controller = loader.getController();
+            controller.inicializar(repository, servicioEditar);
+
             Stage stage = new Stage();
             stage.setTitle(servicioEditar == null ? "Nuevo Servicio de Evento" : "Editar Servicio " + servicioEditar.getCodigo());
             stage.initModality(Modality.APPLICATION_MODAL);
